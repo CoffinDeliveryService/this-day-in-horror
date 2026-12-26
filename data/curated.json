@@ -6,6 +6,23 @@
     "fact": "Mary Shelley's Frankenstein was published anonymously in London on New Year's Day 1818 — the book that invented modern horror.",
     "wiki": "Frankenstein"
   },
+  "01-03": {
+    "year": 2002,
+    "category": "release",
+    "title": "Jeepers Creepers",
+    "wiki": "Jeepers Creepers (2001 film)",
+    "fact": "Jeepers Creepers opened theatrically in Germany on January 3, 2002, following its 2001 US release.",
+    "date_source": "https://en.wikipedia.org/wiki/Jeepers_Creepers_(2001_film)#Release",
+    "region": "DE"
+  },
+  "01-13": {
+    "year": 1939,
+    "category": "release",
+    "title": "Son of Frankenstein",
+    "fact": "Son of Frankenstein opened on January 13, 1939, bringing Boris Karloff and Bela Lugosi together in Universal’s third Frankenstein film.",
+    "wiki": "Son of Frankenstein",
+    "date_source": "https://catalog.afi.com/Film/5071-SON-OF-FRANKENSTEIN"
+  },
   "01-19": {
     "year": 1809,
     "category": "birth",
@@ -17,8 +34,9 @@
     "year": 1999,
     "category": "trivia",
     "title": "The Blair Witch Project",
-    "fact": "The Blair Witch Project premiered at a midnight Sundance screening in 1999, igniting the found-footage boom.",
-    "wiki": "The Blair Witch Project"
+    "fact": "On January 25, 1999, the Los Angeles Times reported the Sundance success of The Blair Witch Project and the acquisition of its distribution rights.",
+    "wiki": "The Blair Witch Project",
+    "date_source": "https://www.latimes.com/archives/la-xpm-1999-jan-25-ca-1529-story.html"
   },
   "01-29": {
     "year": 1845,
@@ -47,6 +65,15 @@
     "title": "Invasion of the Body Snatchers",
     "fact": "Cold War paranoia classic Invasion of the Body Snatchers first crept into theaters in 1956.",
     "wiki": "Invasion of the Body Snatchers (1956 film)"
+  },
+  "02-08": {
+    "year": 1990,
+    "category": "release",
+    "title": "A Nightmare on Elm Street 5: The Dream Child",
+    "wiki": "A Nightmare on Elm Street 5: The Dream Child",
+    "fact": "A Nightmare on Elm Street 5: The Dream Child opened in West Germany on February 8, 1990, following its 1989 US release.",
+    "date_source": "https://nightmareonelmstreetfilms.com/site/films/a-nightmare-on-elm-street-5-the-dream-child/",
+    "region": "DE"
   },
   "02-14": {
     "year": 1931,
@@ -113,10 +140,14 @@
   },
   "03-28": {
     "year": 1963,
-    "category": "release",
+    "category": "premiere",
     "title": "The Birds",
-    "fact": "Alfred Hitchcock's The Birds premiered in New York in 1963 — nature's revenge, with no musical score at all.",
-    "wiki": "The Birds (film)"
+    "fact": "Alfred Hitchcock’s The Birds had its New York world premiere on March 28, 1963.",
+    "wiki": "The Birds (film)",
+    "date_source": "https://catalog.afi.com/Film/22975-THE-BIRDS",
+    "artwork_kind": "theatrical poster",
+    "image_source": "https://commons.wikimedia.org/wiki/File:The_Birds_original_poster.jpg",
+    "image_license": "Public domain (US; Commons reports copyright not renewed)"
   },
   "03-30": {
     "year": 1992,
@@ -152,6 +183,25 @@
     "title": "Alfred Hitchcock",
     "fact": "Alfred Hitchcock, the Master of Suspense, died on this day in 1980.",
     "wiki": "Alfred Hitchcock"
+  },
+  "05-04": {
+    "year": 1999,
+    "category": "premiere",
+    "title": "The Mummy",
+    "wiki": "The Mummy (1999 film)",
+    "image": "https://upload.wikimedia.org/wikipedia/en/6/68/The_mummy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "orientation": "portrait",
+    "aspect": 0.669,
+    "fact": "The Mummy held its US premiere at Universal CityWalk on May 4, 1999.",
+    "date_source": "https://www.imdb.com/title/tt0120616/releaseinfo/"
+  },
+  "05-06": {
+    "year": 2022,
+    "category": "release",
+    "title": "Doctor Strange in the Multiverse of Madness",
+    "fact": "Sam Raimi’s Doctor Strange in the Multiverse of Madness was released by Disney on May 6, 2022.",
+    "wiki": "Doctor Strange in the Multiverse of Madness",
+    "date_source": "https://movies.disney.com/doctor-strange-in-the-multiverse-of-madness"
   },
   "05-09": {
     "year": 1980,
@@ -199,8 +249,10 @@
     "year": 1976,
     "category": "release",
     "title": "The Omen",
-    "fact": "The Omen opened on 6/6/76 — a marketing masterstroke for a film about the birth of the Antichrist.",
-    "wiki": "The Omen"
+    "fact": "The Omen debuted in UK cinemas on June 6, 1976, with a release-day campaign referencing 666.",
+    "wiki": "The Omen",
+    "region": "GB",
+    "date_source": "https://www.bfi.org.uk/features/omen-40-bloodline-occult-cinema"
   },
   "06-07": {
     "year": 2015,
@@ -223,12 +275,27 @@
     "fact": "Rosemary's Baby opened in 1968, bringing the Devil into a Manhattan apartment building.",
     "wiki": "Rosemary's Baby (film)"
   },
+  "06-15": {
+    "year": 1989,
+    "category": "release",
+    "title": "Child's Play",
+    "wiki": "Child's Play (1988 film)",
+    "image": "https://upload.wikimedia.org/wikipedia/en/3/3d/Childs_Play.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "orientation": "portrait",
+    "aspect": 0.675,
+    "fact": "Child’s Play opened in West Germany on June 15, 1989, following its 1988 US release.",
+    "region": "DE",
+    "date_source": "https://www.yorck.de/en/films/childs-play"
+  },
   "06-16": {
     "year": 1960,
     "category": "release",
     "title": "Psycho",
-    "fact": "Psycho premiered in New York in 1960. Hitchcock barred theaters from admitting anyone after it began.",
-    "wiki": "Psycho (1960 film)"
+    "fact": "Psycho opened in New York on June 16, 1960, before its wider US release.",
+    "wiki": "Psycho (1960 film)",
+    "date_source": "https://catalog.afi.com/Film/53260-PSYCHO",
+    "artwork_kind": "theatrical poster",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Psycho_(1960)_theatrical_poster_(retouched).jpg"
   },
   "06-20": {
     "year": 1975,
@@ -265,12 +332,32 @@
     "fact": "The Blair Witch Project hit theaters in 1999 — made for around $60,000, it grossed nearly $250 million.",
     "wiki": "The Blair Witch Project"
   },
+  "07-15": {
+    "year": 1983,
+    "category": "release",
+    "title": "Psycho II",
+    "wiki": "Psycho II (film)",
+    "image": "https://upload.wikimedia.org/wikipedia/en/f/f7/Psycho_ii.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "orientation": "portrait",
+    "aspect": 0.662,
+    "fact": "Psycho II opened in West Germany on July 15, 1983.",
+    "region": "DE",
+    "date_source": "https://www.cineamo.com/de-DE/filme/psycho-ii"
+  },
   "07-16": {
     "year": 2017,
     "category": "death",
     "title": "George A. Romero",
     "fact": "George A. Romero, father of the modern zombie film, died on this day in 2017.",
     "wiki": "George A. Romero"
+  },
+  "07-18": {
+    "year": 1986,
+    "category": "release",
+    "title": "Aliens",
+    "fact": "James Cameron’s Aliens opened in New York and Los Angeles on July 18, 1986.",
+    "wiki": "Aliens (film)",
+    "date_source": "https://catalog.afi.com/Film/68347-ALIENS"
   },
   "07-19": {
     "year": 2013,
@@ -307,6 +394,28 @@
     "fact": "Alfred Hitchcock, the Master of Suspense, was born in London in 1899.",
     "wiki": "Alfred Hitchcock"
   },
+  "08-14": {
+    "year": 1987,
+    "category": "release",
+    "title": "The Monster Squad",
+    "wiki": "The Monster Squad",
+    "fact": "Fred Dekker’s The Monster Squad opened in New York and Los Angeles on August 14, 1987.",
+    "date_source": "https://catalog.afi.com/Film/57736-THE-MONSTER-SQUAD",
+    "image": "https://upload.wikimedia.org/wikipedia/en/f/f6/Monstersquadposter.jpg",
+    "orientation": "portrait",
+    "aspect": 0.651,
+    "image_source": "https://en.wikipedia.org/wiki/File:Monstersquadposter.jpg",
+    "image_license": "non-free; Wikipedia fair-use rationale only",
+    "artwork_kind": "theatrical poster"
+  },
+  "08-15": {
+    "year": 1986,
+    "category": "release",
+    "title": "The Fly",
+    "fact": "David Cronenberg’s The Fly was released on August 15, 1986.",
+    "wiki": "The Fly (1986 film)",
+    "date_source": "https://www.20thcenturystudios.com/movies/the-fly"
+  },
   "08-16": {
     "year": 1956,
     "category": "death",
@@ -327,6 +436,20 @@
     "title": "Lon Chaney",
     "fact": "Lon Chaney, the silent era's 'Man of a Thousand Faces', died on this day in 1930.",
     "wiki": "Lon Chaney"
+  },
+  "08-28": {
+    "year": 1895,
+    "category": "trivia",
+    "title": "The Execution of Mary, Queen of Scots",
+    "wiki": "The Execution of Mary, Queen of Scots (film)",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/MaryExecution.jpg/500px-MaryExecution.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "orientation": "landscape",
+    "aspect": 1.333,
+    "fact": "The Edison short The Execution of Mary, Queen of Scots was filmed on August 28, 1895, using an early substitution effect.",
+    "date_source": "https://www.loc.gov/item/00694120/",
+    "artwork_kind": "historical film frame (filming event, not release)",
+    "image_source": "https://commons.wikimedia.org/wiki/File:MaryExecution.jpg",
+    "image_license": "Public domain (US; per Commons file record)"
   },
   "08-30": {
     "year": 2015,
@@ -384,12 +507,32 @@
     "fact": "Bela Lugosi, the screen's original Count Dracula, was born in Lugos, Hungary in 1882.",
     "wiki": "Bela Lugosi"
   },
+  "10-23": {
+    "year": 2003,
+    "category": "release",
+    "title": "Jeepers Creepers 2",
+    "wiki": "Jeepers Creepers 2",
+    "image": "https://upload.wikimedia.org/wikipedia/en/f/f6/Jeepers_Creepers_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "orientation": "portrait",
+    "aspect": 0.677,
+    "fact": "Jeepers Creepers 2 opened in German cinemas on October 23, 2003.",
+    "region": "DE",
+    "date_source": "https://lumiere.obs.coe.int/movie/20216"
+  },
   "10-25": {
     "year": 1978,
-    "category": "release",
+    "category": "premiere",
     "title": "Halloween",
-    "fact": "John Carpenter's Halloween premiered in Kansas City in 1978, shot in just twenty days.",
-    "wiki": "Halloween (1978 film)"
+    "fact": "John Carpenter’s Halloween premiered in Kansas City on October 25, 1978.",
+    "wiki": "Halloween (1978 film)",
+    "date_source": "https://trancasfilms.com/film-halloween-1978/"
+  },
+  "10-26": {
+    "year": 2001,
+    "category": "release",
+    "title": "Donnie Darko",
+    "fact": "Donnie Darko premiered at Sundance in January 2001 and reached US theaters on this day that October.",
+    "wiki": "Donnie Darko"
   },
   "10-29": {
     "year": 2004,
@@ -461,12 +604,21 @@
     "fact": "Boris Karloff, born William Henry Pratt in London in 1887, became horror's gentlest monster.",
     "wiki": "Boris Karloff"
   },
+  "12-03": {
+    "year": 2007,
+    "category": "premiere",
+    "title": "Sweeney Todd: The Demon Barber of Fleet Street",
+    "fact": "Tim Burton’s Sweeney Todd premiered in New York on December 3, 2007, ahead of its theatrical opening on December 21.",
+    "wiki": "Sweeney Todd: The Demon Barber of Fleet Street (2007 film)",
+    "date_source": "https://www.ajc.com/entertainment/movies/new-york-premiere-sweeney-todd/a0dtCMFplrd3LiCRr5DXUN/"
+  },
   "12-12": {
     "year": 1941,
     "category": "release",
     "title": "The Wolf Man",
-    "fact": "The Wolf Man premiered in 1941, giving cinema its definitive werewolf legend — even a man who is pure in heart...",
-    "wiki": "The Wolf Man (1941 film)"
+    "fact": "Universal’s The Wolf Man was released on December 12, 1941.",
+    "wiki": "The Wolf Man (1941 film)",
+    "date_source": "https://catalog.afi.com/catalog/moviedetails/27080"
   },
   "12-14": {
     "year": 1916,
@@ -486,14 +638,8 @@
     "year": 1973,
     "category": "release",
     "title": "The Exorcist",
-    "fact": "The Exorcist opened the day after Christmas 1973 — lines around the block, fainting audiences, and waiting ambulances.",
-    "wiki": "The Exorcist"
-  },
-  "10-26": {
-    "year": 2001,
-    "category": "release",
-    "title": "Donnie Darko",
-    "fact": "Donnie Darko premiered at Sundance in January 2001 and reached US theaters on this day that October.",
-    "wiki": "Donnie Darko"
+    "fact": "William Friedkin’s The Exorcist opened in New York and Los Angeles on December 26, 1973.",
+    "wiki": "The Exorcist",
+    "date_source": "https://catalog.afi.com/Film/54970-THE-EXORCIST"
   }
 }

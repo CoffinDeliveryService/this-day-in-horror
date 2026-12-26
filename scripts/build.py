@@ -11,9 +11,8 @@
 Run:  python3 scripts/build.py
 """
 import json
-import re
+import argparse
 import time
-import calendar
 import urllib.request
 import urllib.parse
 from pathlib import Path
@@ -22,27 +21,9 @@ ROOT = Path(__file__).resolve().parent.parent
 HEADERS = {"User-Agent": "ThisDayInHorror/1.0 (personal TRMNL e-ink plugin)"}
 MIN_SITELINKS = 1  # floor for auto-filled films (top pick per day is by sitelinks anyway)
 
+from dataset import all_days, classify, publish, serialize
+
 # Films Wikidata tags as "horror" that don't belong on a horror calendar
-
-WORD_MIN, LEN_MIN = 11, 30
-
-def longest_word(title):
-    """Longest token that cannot be broken across lines."""
-    return max((len(t.rstrip(":")) for t in re.split(r"[\s\-\u2013\u2014/]+", title)), default=0)
-
-
-def flag_long_titles(days):
-    """Mark entries whose title needs a smaller size to avoid being clipped.
-
-    Either a single word too wide for a narrow column, or an overall title long
-    enough to need more lines than the clamp allows.
-    """
-    for v in days.values():
-        v.pop("lw", None)
-        lw = longest_word(v["title"])
-        if lw >= WORD_MIN or len(v["title"]) >= LEN_MIN:
-            v["lw"] = lw
-
 BLOCKLIST = {
     "Apocalypse Now", "Gravity (2013 film)", "Memento (film)",
     "Mulholland Drive (film)", "Blood Simple", "Blue Velvet (film)",
@@ -118,12 +99,6 @@ def clean_title(wiki_title):
     return wiki_title
 
 
-def all_days():
-    for m in range(1, 13):
-        for d in range(1, calendar.monthrange(2024, m)[1] + 1):  # 2024 = leap year
-            yield f"{m:02d}-{d:02d}"
-
-
 def fetch_images(titles):
     """Wikipedia lead images (posters/portraits) for a list of article titles."""
     images = {}
@@ -153,100 +128,99 @@ def fetch_images(titles):
             orig = back.get(name, name)
             thumb = page.get("thumbnail", {}).get("source")
             if thumb:
-                images[orig] = thumb
-                images[name] = thumb
+                record = (thumb, page["thumbnail"]["width"], page["thumbnail"]["height"])
+                images[orig] = record
+                images[name] = record
         time.sleep(0.5)
     return images
 
 
-def main():
-    curated = json.loads((ROOT / "data" / "curated.json").read_text())
-    print(f"curated entries: {len(curated)}")
-
-    print("querying Wikidata for horror films (this can take a minute)...")
-    films = fetch_films()
-    print(f"films with exact dates: {len(films)}")
-
-    # films already covered by a curated day must not fill a second day
-    curated_wikis = {e["wiki"] for e in curated.values()}
-    curated_titles = {e["title"].lower() for e in curated.values()}
-
-    # bucket auto candidates by MM-DD
-    by_day = {}
-    for f in films.values():
-        if f["title"] in BLOCKLIST:
-            continue
-        if f["title"] in curated_wikis or clean_title(f["title"]).lower() in curated_titles:
-            continue
-        key = f["date"][5:]
-        by_day.setdefault(key, []).append(f)
-    for cands in by_day.values():
-        cands.sort(key=lambda f: -f["sitelinks"])
-
-    days, missing = {}, []
+def build_calendar(curated, existing, refresh_candidates=False, offline=False):
+    """Keep existing selections and images unless an explicit change requires a fetch."""
+    curated_wikis = {entry['wiki'] for entry in curated.values()}
+    days = {}
+    pending = []
+    valid_dates = set(all_days())
+    if set(curated) - valid_dates:
+        raise ValueError('Curated data contains invalid calendar dates')
     for key in all_days():
+        old = existing.get(key)
         if key in curated:
-            e = dict(curated[key])
-            e["source"] = "curated"
-            days[key] = e
-        elif by_day.get(key):
-            top = by_day[key][0]
-            title = clean_title(top["title"])
-            year = int(top["date"][:4])
-            days[key] = {
-                "year": year,
-                "category": "release",
-                "title": title,
-                "fact": f"{title} first hit screens on this day in {year}.",
-                "wiki": top["title"],
-                "source": "wikidata",
-            }
+            entry = dict(curated[key], source='curated')
+            if old and old.get('wiki') == entry['wiki']:
+                cached = dict(old)
+                if 'image' in entry and entry['image'] != old.get('image'):
+                    for field in ('image', 'orientation', 'aspect', 'image_source', 'image_credit',
+                                  'image_license', 'image_license_url', 'image_caption', 'artwork_kind'):
+                        cached.pop(field, None)
+                entry = {**cached, **entry}
+            days[key] = entry
+        elif (not refresh_candidates and old and old.get('source') == 'wikidata'
+              and old['wiki'] not in BLOCKLIST and old['wiki'] not in curated_wikis):
+            days[key] = dict(old)
         else:
-            missing.append(key)
+            pending.append(key)
 
-    print(f"filled: {len(days)}/366  (curated {len(curated)}, missing {len(missing)})")
-    if missing:
-        print("days with no entry:", ", ".join(missing))
+    if pending:
+        if offline:
+            raise ValueError(f'Offline mode cannot select films for {pending}')
+        by_day = {}
+        for film in fetch_films().values():
+            if film['title'] in BLOCKLIST or film['title'] in curated_wikis:
+                continue
+            by_day.setdefault(film['date'][5:], []).append(film)
+        for key in pending:
+            candidates = sorted(by_day.get(key, []), key=lambda f: (-f['sitelinks'], f['title'], f['date']))
+            if not candidates:
+                raise ValueError(f'No suitable film found for {key}; add a curated entry')
+            top = candidates[0]
+            title = clean_title(top['title'])
+            year = int(top['date'][:4])
+            entry = dict(year=year, category='release', title=title,
+                         fact=f'Wikidata lists a release of {title} on this date in {year}; verify the territory and event type.',
+                         wiki=top['title'], source='wikidata')
+            old = existing.get(key)
+            if old and old.get('wiki') == top['title']:
+                entry = {**old, **entry}
+            days[key] = entry
 
-    print("fetching Wikipedia images...")
-    images = fetch_images([e["wiki"] for e in days.values()])
-    no_image = []
-    for key, e in days.items():
-        e["image"] = images.get(e["wiki"], "")
-        if not e["image"]:
-            no_image.append(f"{key} ({e['wiki']})")
-    if no_image:
-        print(f"no image for {len(no_image)} entries:")
-        for line in no_image:
-            print("  ", line)
-
-    out = {
-        "generated": time.strftime("%Y-%m-%d"),
-        "days": {k: days[k] for k in sorted(days)},
-    }
-    # rich copy for maintenance (keeps wiki/source fields)
-    full_path = ROOT / "data" / "days.full.json"
-    full_path.write_text(json.dumps(out, ensure_ascii=False, indent=1))
-
-    # lean copy for TRMNL — polling responses must stay under 100 KB
-    for e in out["days"].values():
-        e["image"] = e["image"].split("?")[0]
-        e.pop("wiki", None)
-        e.pop("source", None)
-    out_path = ROOT / "data" / "days.json"
-    out_path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
-    print(f"wrote {out_path} ({out_path.stat().st_size // 1024} KB)")
-
-    # Ready-to-paste payload for the plugin's Static data field. The plugin uses
-    # the Static strategy so that TRMNL re-renders on every device refresh (see
-    # README); this file is exactly what belongs in that field.
-    static_path = ROOT / "data" / "static_data.json"
-    static_path.write_text(
-        json.dumps({"days": out["days"]}, ensure_ascii=False, separators=(",", ":"))
-    )
-    print(f"wrote {static_path} ({static_path.stat().st_size // 1024} KB)"
-          "  <- paste into TRMNL 'Static data'")
+    needs_art = [key for key, entry in days.items() if not entry.get('image') or not entry.get('orientation')]
+    if needs_art:
+        if offline:
+            raise ValueError(f'Offline mode cannot fetch artwork for {needs_art}')
+        images = fetch_images([days[key]['wiki'] for key in needs_art])
+        for key in needs_art:
+            entry = days[key]
+            if entry['wiki'] not in images:
+                raise ValueError(f'{key}: no lead image available; review the entry before publishing')
+            image, width, height = images[entry['wiki']]
+            entry.update(image=image, orientation=classify(width, height), aspect=round(width / height, 3))
+    return dict(sorted(days.items()))
 
 
-if __name__ == "__main__":
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--offline', action='store_true', help='Use existing selections and assets; fail if network data is needed')
+    parser.add_argument('--refresh-candidates', action='store_true', help='Re-evaluate every automatically generated date')
+    parser.add_argument('--check', action='store_true', help='Validate the existing data and verify production copies without writing')
+    args = parser.parse_args()
+    curated = json.loads((ROOT / 'data' / 'curated.json').read_text())
+    full_path = ROOT / 'data' / 'days.full.json'
+    full = json.loads(full_path.read_text()) if full_path.exists() else {'days': {}}
+    if args.check:
+        outputs = serialize(full)
+        for name in ('days.json', 'static_data.json'):
+            if json.loads(outputs[name]) != json.loads((ROOT / 'data' / name).read_text()):
+                raise SystemExit(f'{name} is out of sync with days.full.json')
+        for date, entry in curated.items():
+            if any(full['days'].get(date, {}).get(field) != value for field, value in entry.items()):
+                raise SystemExit(f'Curated date {date} is out of sync')
+        print(f"Validated {len(full['days'])} days; static payload {len(outputs['static_data.json']):,} bytes")
+        return
+    days = build_calendar(curated, full['days'], args.refresh_candidates, args.offline)
+    generated = full.get('generated') if days == full['days'] else time.strftime('%Y-%m-%d')
+    publish({'generated': generated, 'days': days})
+
+
+if __name__ == '__main__':
     main()

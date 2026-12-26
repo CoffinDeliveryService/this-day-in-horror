@@ -5,6 +5,14 @@
 
 {% if entry %}
 {% if entry.lw %}{% assign tcls = "value--xxsmall portrait:value--xxsmall lg:value--small lg:portrait:value--xsmall" %}{% else %}{% assign tcls = "value--xsmall portrait:value--xsmall lg:value--base lg:portrait:value--small" %}{% endif %}
+{% if entry.image == blank %}
+<div class="layout layout--center">
+  <div class="flex flex--col flex--center gap--small text--center w--[94cqw]">
+    <span class="label label--base">{{ entry.category | upcase }} &bull; {{ entry.year }}</span>
+    <span class="value {{ tcls }}" style="line-height:1.2; max-width:100%; overflow-wrap:anywhere; flex-shrink:0;">{{ entry.title | escape }}</span>
+  </div>
+</div>
+{% else %}
 <div class="layout layout--center">
   {% if entry.orientation == "landscape" %}
     {% assign dir = "flex--col" %}
@@ -16,19 +24,21 @@
       <img class="image image-dither image--contain
                   w--[92cqw] h--auto h--max-[62cqh]
                   portrait:h--max-[50cqh]"
-           src="{{ entry.image }}" alt="{{ entry.title }}" />
+           src="{{ entry.image }}" alt="{{ entry.title | escape }}" />
     {% else %}
       <img class="image image-dither image--contain landscape:flex-none
                   h--[92cqh] w--auto w--max-[42cqw]
                   portrait:h--[64cqh] portrait:w--max-[70cqw]"
-           src="{{ entry.image }}" alt="{{ entry.title }}" />
+           src="{{ entry.image }}" alt="{{ entry.title | escape }}" />
     {% endif %}
     <div class="flex flex--col flex--center gap--xsmall {% if entry.orientation == "landscape" %}w--[94cqw]{% else %}w--[50cqw] portrait:w--[94cqw]{% endif %}">
       <span class="label label--small lg:label--base">{{ entry.category | upcase }} &bull; {{ entry.year }}</span>
-      <span class="value {{ tcls }}">{{ entry.title }}</span>
+      <span class="value {{ tcls }}" style="line-height:1.2; max-width:100%; overflow-wrap:anywhere; flex-shrink:0;">{{ entry.title | escape }}</span>
+      {% if entry.credit %}<span class="label label--small">{{ entry.credit | escape }}</span>{% endif %}
     </div>
   </div>
 </div>
+{% endif %}
 {% else %}
 <div class="layout layout--center"><span class="value value--xsmall lg:value--base">&hellip;</span></div>
 {% endif %}

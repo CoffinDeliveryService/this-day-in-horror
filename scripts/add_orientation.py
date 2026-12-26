@@ -7,6 +7,7 @@ templates branch on this flag (Liquid if/else) and size each shape to fill the
 space properly. Run after build.py.
 """
 import json, time, urllib.request, urllib.parse
+from dataset import classify, publish
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -56,15 +57,6 @@ def fetch_dims(titles):
     return dims
 
 
-def classify(w, h):
-    ratio = w / h
-    if ratio <= 0.85:
-        return "portrait"     # film posters — the majority
-    if ratio >= 1.18:
-        return "landscape"    # stills, wide photos
-    return "square"
-
-
 def main():
     full_path = ROOT / "data" / "days.full.json"
     full = json.loads(full_path.read_text())
@@ -77,37 +69,17 @@ def main():
     for key, e in sorted(days.items()):
         wh = dims.get(e["wiki"])
         if not wh:
-            e["orientation"] = "portrait"   # safe default: most art is a poster
+            e["orientation"] = e.get("orientation", "portrait")
             missing.append(f"{key} ({e['wiki']})")
         else:
             e["orientation"] = classify(*wh)
             e["aspect"] = round(wh[0] / wh[1], 3)
         counts[e["orientation"]] = counts.get(e["orientation"], 0) + 1
 
-    full_path.write_text(json.dumps(full, ensure_ascii=False, indent=1))
     print("orientation counts:", counts)
     if missing:
-        print(f"no dimensions for {len(missing)} (defaulted to portrait):")
-        for m in missing[:10]:
-            print("  ", m)
-
-    # lean copies used by the plugin
-    lean = {"generated": full.get("generated"), "days": {}}
-    for k, e in sorted(days.items()):
-        lean["days"][k] = {
-            "year": e["year"], "category": e["category"], "title": e["title"],
-            "fact": e["fact"], "image": e["image"].split("?")[0],
-            "orientation": e["orientation"],
-        }
-    p = ROOT / "data" / "days.json"
-    p.write_text(json.dumps(lean, ensure_ascii=False, separators=(",", ":")))
-    print(f"wrote {p} ({p.stat().st_size // 1024} KB)")
-
-    sp = ROOT / "data" / "static_data.json"
-    sp.write_text(json.dumps({"days": lean["days"]}, ensure_ascii=False, separators=(",", ":")))
-    size = sp.stat().st_size
-    print(f"wrote {sp} ({size // 1024} KB)"
-          + ("  WARNING: over 100KB!" if size > 100_000 else ""))
+        raise ValueError(f"Missing image dimensions for {len(missing)} entries; data left unchanged")
+    publish(full)
 
 
 if __name__ == "__main__":
