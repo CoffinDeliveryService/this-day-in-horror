@@ -81,7 +81,10 @@ class CalendarTests(unittest.TestCase):
         self.assertNotIn('date_source', days['08-14'])
         self.assertEqual(days['12-03']['category'], 'premiere')
         for layout in preview.SIZES:
-            self.assertIn('DE RELEASE', preview.render_layout(layout, '02-08', days))
+            for date in ('01-03', '02-08', '06-06', '06-15', '07-15', '10-23'):
+                markup = preview.render_layout(layout, date, days)
+                self.assertIn('RELEASE &bull;', markup)
+                self.assertNotIn(f"{days[date]['region']} RELEASE", markup)
             self.assertIn('PREMIERE', preview.render_layout(layout, '12-03', days))
 
     def test_regional_releases_and_distinct_films(self):

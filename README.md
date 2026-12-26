@@ -58,7 +58,7 @@ Add or replace an entry in [`data/curated.json`](data/curated.json), keyed by
 `title` and `year` are what appear on screen. `wiki` is the English Wikipedia
 article title the image is pulled from. `category` is the small header label —
 one of `release`, `premiere`, `death`, `birth`, `publication`, `trivia`. `fact` is kept for
-reference and is not currently rendered on any layout. Add `date_source` (a primary or reliable source URL) for researched entries; `region` can identify a verified regional release such as `DE`, shown as `DE RELEASE`. Film releases and premieres should show the original movie poster, not a cast/director portrait or still. Use portraits for births/deaths and relevant covers for publications. Record artwork source, kind and reuse status in the rich dataset; non-free images need a separate rights review before publication.
+reference and is not currently rendered on any layout. Add `date_source` (a primary or reliable source URL) for researched entries; `region` can identify a verified regional release such as `DE`; the screen always shows the plain `RELEASE` label. Film releases and premieres should show the original movie poster, not a cast/director portrait or still. Use portraits for births/deaths and relevant covers for publications. Record artwork source, kind and reuse status in the rich dataset; non-free images need a separate rights review before publication.
 
 To reject a film the generator picked without writing a replacement, add its
 Wikipedia title to `BLOCKLIST` in [`scripts/build.py`](scripts/build.py). The

@@ -10,6 +10,7 @@
 ## Design
 
 - For film releases and premieres, always prefer the original theatrical movie poster for that specific film and year, not director portraits, cast photos, stills, or remakes. Use relevant portraits for births/deaths and book covers or illustrations for publications. Record an explicit exception only after review.
+- Keep on-screen release labels as RELEASE; retain verified regional information in the data only.
 - Artwork is the primary visual. Preserve portrait/landscape/square sizing, container-relative units and full titles without automatic ellipses.
 - Maintain all four layouts, original TRMNL, TRMNL X landscape and portrait, and BYOD larger text-scale support. Use the actual TRMNL framework; preview locally before reviewing on hardware.
 - The local preview is a limited Liquid interpreter, not the production renderer. Compare with TRMNL dashboard/device exports before publication. Check long titles, varied artwork, leap day, midnight rollover and missing artwork.

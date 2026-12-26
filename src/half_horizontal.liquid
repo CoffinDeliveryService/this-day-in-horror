@@ -8,7 +8,7 @@
 {% if entry.image == blank %}
 <div class="layout layout--center">
   <div class="flex flex--col flex--center gap--small text--center w--[94cqw]">
-    <span class="label label--base">{% if entry.region %}{{ entry.region | escape }} {% endif %}{{ entry.category | upcase }} &bull; {{ entry.year }}</span>
+    <span class="label label--base">{{ entry.category | upcase }} &bull; {{ entry.year }}</span>
     <span class="value {{ tcls }}">{{ entry.title | escape }}</span>
   </div>
 </div>
@@ -28,7 +28,7 @@
            src="{{ entry.image }}" alt="{{ entry.title | escape }}" />
     {% endif %}
     <div class="flex flex--col flex--center gap--xsmall {{ tw }}">
-      <span class="label label--base lg:label--large">{% if entry.region %}{{ entry.region | escape }} {% endif %}{{ entry.category | upcase }} &bull; {{ entry.year }}</span>
+      <span class="label label--base lg:label--large">{{ entry.category | upcase }} &bull; {{ entry.year }}</span>
       <span class="value {{ tcls }}">{{ entry.title | escape }}</span>
       {% if entry.credit %}<span class="label label--small">{{ entry.credit | escape }}</span>{% endif %}
     </div>

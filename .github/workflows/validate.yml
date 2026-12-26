@@ -27,7 +27,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/visual_qa.py --framework-version 3.2.0 --strict
       - name: Render real-artwork comparison
-        run: python scripts/layout_comparison.py --date 02-08
+        run: python scripts/layout_comparison.py --date 08-14 --layout full --single
         continue-on-error: true
       - uses: actions/upload-artifact@v4
         if: always()
