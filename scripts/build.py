@@ -138,7 +138,6 @@ def fetch_images(titles):
 def build_calendar(curated, existing, refresh_candidates=False, offline=False):
     """Keep existing selections and images unless an explicit change requires a fetch."""
     curated_wikis = {entry['wiki'] for entry in curated.values()}
-    curated_titles = {entry['title'].casefold() for entry in curated.values()}
     days = {}
     pending = []
     valid_dates = set(all_days())
@@ -157,8 +156,7 @@ def build_calendar(curated, existing, refresh_candidates=False, offline=False):
                 entry = {**cached, **entry}
             days[key] = entry
         elif (not refresh_candidates and old and old.get('source') == 'wikidata'
-              and old['wiki'] not in BLOCKLIST and old['wiki'] not in curated_wikis
-              and old['title'].casefold() not in curated_titles):
+              and old['wiki'] not in BLOCKLIST and old['wiki'] not in curated_wikis):
             days[key] = dict(old)
         else:
             pending.append(key)
@@ -168,8 +166,7 @@ def build_calendar(curated, existing, refresh_candidates=False, offline=False):
             raise ValueError(f'Offline mode cannot select films for {pending}')
         by_day = {}
         for film in fetch_films().values():
-            if (film['title'] in BLOCKLIST or film['title'] in curated_wikis
-                    or clean_title(film['title']).casefold() in curated_titles):
+            if film['title'] in BLOCKLIST or film['title'] in curated_wikis:
                 continue
             by_day.setdefault(film['date'][5:], []).append(film)
         for key in pending:

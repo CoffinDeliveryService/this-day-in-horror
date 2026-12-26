@@ -5,6 +5,8 @@ import collections
 import csv
 import json
 import time
+import re
+import urllib.parse
 from pathlib import Path
 import urllib.error
 import urllib.request
@@ -23,10 +25,33 @@ def image_status(url):
 
 
 
+def file_page(image):
+    """Derive the Wikimedia file record, not an assumed reuse license."""
+    if not image:
+        return '', ''
+    parts = urllib.parse.urlsplit(image).path.split('/')
+    if len(parts) < 5 or parts[1] != 'wikipedia':
+        return '', ''
+    filename = urllib.parse.unquote(parts[-2] if 'thumb' in parts else parts[-1])
+    host = 'commons.wikimedia.org' if parts[2] == 'commons' else 'en.wikipedia.org'
+    return f'https://{host}/wiki/File:{urllib.parse.quote(filename, safe="()_")}', filename
+
+
+def poster_review(entry, filename):
+    if entry['category'] not in ('release', 'premiere'):
+        return 'not a film release'
+    if entry.get('artwork_kind') == 'theatrical poster':
+        return 'poster recorded; confirm edition and rights'
+    if re.search(r'poster|one.?sheet|theatrical', filename, re.I):
+        return 'poster filename candidate; verify visually'
+    return 'priority: verify poster or replace'
+
+
 def review_rows(days):
     counts = collections.Counter(e['wiki'] for e in days.values())
     for date, e in sorted(days.items()):
         image = e.get('image', '')
+        file_source, filename = file_page(image)
         if not image:
             rights = 'missing artwork'
         elif '/wikipedia/en/' in image or 'non-free' in e.get('image_license', ''):
@@ -43,7 +68,8 @@ def review_rows(days):
             'repeated_subject': counts[e['wiki']] > 1,
             'image_url': image.split('?')[0], 'image_rights_review': rights,
             'artwork_kind': e.get('artwork_kind', 'unreviewed'),
-            'image_source': e.get('image_source', ''), 'image_license': e.get('image_license', ''),
+            'poster_review': poster_review(e, filename),
+            'image_source': e.get('image_source', file_source), 'image_license': e.get('image_license', ''),
             'image_credit': e.get('image_credit', ''),
         }
 
@@ -74,6 +100,7 @@ def main():
             print(wiki, entries)
     print('Images on English Wikipedia requiring individual rights review:', sum('/wikipedia/en/' in e.get('image', '') for e in days.values()))
     print('Dates with a recorded independent source:', sum(bool(e.get('date_source')) for e in days.values()))
+    print('Poster review:', dict(collections.Counter(row['poster_review'] for row in review_rows(days))))
     if args.export:
         export_review(days, args.export)
         print(f'Wrote editorial review: {args.export}')

@@ -81,8 +81,8 @@ network access; it fails if a change needs new external data.
 
 | Source | Days | How |
 | --- | --- | --- |
-| `data/curated.json` | 79 | Written by hand — the dates worth getting right |
-| Wikidata | 287 | Every remaining date, filled automatically |
+| `data/curated.json` | 84 | Written by hand — the dates worth getting right |
+| Wikidata | 282 | Every remaining date, filled automatically |
 
 Curated entries win when both sources have something for the same date.
 
@@ -144,7 +144,7 @@ missing artwork, reproducibility and payload limits. CI runs them on every push
 and pull request. The optional image audit checks public URLs without altering
 the calendar. A successful availability check does not establish image rights. The review CSV
 lists every date, source, date verification status, repeat subjects, artwork
-kind and image-rights review status. For manually added film posters, use the
+kind, source file page, poster-filename candidates and image-rights review status. The filename heuristic is only a review queue, not proof of visual content or reuse permission. For manually added film posters, use the
 original theatrical poster; avoid non-free reuse unless the rights basis is
 confirmed. The August 14 Monster Squad poster is sourced from [Wikipedia](https://en.wikipedia.org/wiki/File:Monstersquadposter.jpg), whose fair-use rationale applies to Wikipedia; it is not a license for this recipe.
 
@@ -152,8 +152,7 @@ Browser layout QA uses the live recipe's pinned framework release 3.2.0 and
 synthetic test images of each orientation (not actual posters). It checks
 representative long titles, all categories, leap day, missing art and missing
 dates across 24 device/layout combinations, with screenshots and a JSON report.
-The initial CI job reports overflow findings for review, rather than blocking on
-an unverified baseline. To run it locally:
+The CI job now blocks on reported overflow after the representative matrix passed with zero flags. To run it locally:
 
 ```bash
 python3 -m pip install playwright==1.56.0
@@ -161,7 +160,7 @@ python3 -m playwright install chromium
 python3 scripts/visual_qa.py --framework-version 3.2.0
 ```
 
-Use `--strict` once the baseline is assessed. Inspect real device previews and
+Use `--strict` to enforce the reviewed geometry baseline. Inspect real device previews and
 existing poster rights separately; fixture-based geometry is not hardware QA.
 
 ### Deployment checklist

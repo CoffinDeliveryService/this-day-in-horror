@@ -300,13 +300,14 @@
       "year": 1999,
       "category": "trivia",
       "title": "The Blair Witch Project",
-      "fact": "The Blair Witch Project premiered at a midnight Sundance screening in 1999, igniting the found-footage boom.",
+      "fact": "On January 25, 1999, the Los Angeles Times reported the Sundance success of The Blair Witch Project and the acquisition of its distribution rights.",
       "wiki": "The Blair Witch Project",
       "source": "curated",
       "image": "https://upload.wikimedia.org/wikipedia/en/2/26/Blair_Witch_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "orientation": "portrait",
       "aspect": 0.673,
-      "has_blurb": true
+      "has_blurb": true,
+      "date_source": "https://www.latimes.com/archives/la-xpm-1999-jan-25-ca-1529-story.html"
     },
     "01-26": {
       "year": 2022,
@@ -1069,15 +1070,19 @@
     },
     "03-28": {
       "year": 1963,
-      "category": "release",
+      "category": "premiere",
       "title": "The Birds",
-      "fact": "Alfred Hitchcock's The Birds premiered in New York in 1963 — nature's revenge, with no musical score at all.",
+      "fact": "Alfred Hitchcock’s The Birds had its New York world premiere on March 28, 1963.",
       "wiki": "The Birds (film)",
       "source": "curated",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/The_Birds_original_poster.jpg/500px-The_Birds_original_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "orientation": "portrait",
       "aspect": 0.652,
-      "has_blurb": true
+      "has_blurb": true,
+      "date_source": "https://catalog.afi.com/Film/22975-THE-BIRDS",
+      "artwork_kind": "theatrical poster",
+      "image_source": "https://commons.wikimedia.org/wiki/File:The_Birds_original_poster.jpg",
+      "image_license": "Public domain (US; Commons reports copyright not renewed)"
     },
     "03-29": {
       "year": 2007,
@@ -1515,15 +1520,16 @@
     },
     "05-04": {
       "year": 1999,
-      "category": "release",
+      "category": "premiere",
       "title": "The Mummy",
-      "fact": "The Mummy first hit screens on this day in 1999.",
+      "fact": "The Mummy held its US premiere at Universal CityWalk on May 4, 1999.",
       "wiki": "The Mummy (1999 film)",
-      "source": "wikidata",
+      "source": "curated",
       "image": "https://upload.wikimedia.org/wikipedia/en/6/68/The_mummy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "orientation": "portrait",
       "aspect": 0.669,
-      "has_blurb": false
+      "has_blurb": false,
+      "date_source": "https://www.imdb.com/title/tt0120616/releaseinfo/"
     },
     "05-05": {
       "year": 1988,
@@ -1916,13 +1922,15 @@
       "year": 1976,
       "category": "release",
       "title": "The Omen",
-      "fact": "The Omen opened on 6/6/76 — a marketing masterstroke for a film about the birth of the Antichrist.",
+      "fact": "The Omen debuted in UK cinemas on June 6, 1976, with a release-day campaign referencing 666.",
       "wiki": "The Omen",
       "source": "curated",
       "image": "https://upload.wikimedia.org/wikipedia/en/1/1d/Omen_ver4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "orientation": "portrait",
       "aspect": 0.667,
-      "has_blurb": true
+      "has_blurb": true,
+      "region": "GB",
+      "date_source": "https://www.bfi.org.uk/features/omen-40-bloodline-occult-cinema"
     },
     "06-07": {
       "year": 2015,
@@ -2025,25 +2033,30 @@
       "year": 1989,
       "category": "release",
       "title": "Child's Play",
-      "fact": "Child's Play first hit screens on this day in 1989.",
+      "fact": "Child’s Play opened in West Germany on June 15, 1989, following its 1988 US release.",
       "wiki": "Child's Play (1988 film)",
-      "source": "wikidata",
+      "source": "curated",
       "image": "https://upload.wikimedia.org/wikipedia/en/3/3d/Childs_Play.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "orientation": "portrait",
       "aspect": 0.675,
-      "has_blurb": false
+      "has_blurb": false,
+      "region": "DE",
+      "date_source": "https://www.yorck.de/en/films/childs-play"
     },
     "06-16": {
       "year": 1960,
       "category": "release",
       "title": "Psycho",
-      "fact": "Psycho premiered in New York in 1960. Hitchcock barred theaters from admitting anyone after it began.",
+      "fact": "Psycho opened in New York on June 16, 1960, before its wider US release.",
       "wiki": "Psycho (1960 film)",
       "source": "curated",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Psycho_%281960%29_theatrical_poster_%28retouched%29.jpg/500px-Psycho_%281960%29_theatrical_poster_%28retouched%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "orientation": "portrait",
       "aspect": 0.675,
-      "has_blurb": true
+      "has_blurb": true,
+      "date_source": "https://catalog.afi.com/Film/53260-PSYCHO",
+      "artwork_kind": "theatrical poster",
+      "image_source": "https://commons.wikimedia.org/wiki/File:Psycho_(1960)_theatrical_poster_(retouched).jpg"
     },
     "06-17": {
       "year": 1977,
@@ -2387,13 +2400,15 @@
       "year": 1983,
       "category": "release",
       "title": "Psycho II",
-      "fact": "Psycho II first hit screens on this day in 1983.",
+      "fact": "Psycho II opened in West Germany on July 15, 1983.",
       "wiki": "Psycho II (film)",
-      "source": "wikidata",
+      "source": "curated",
       "image": "https://upload.wikimedia.org/wikipedia/en/f/f7/Psycho_ii.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "orientation": "portrait",
       "aspect": 0.662,
-      "has_blurb": false
+      "has_blurb": false,
+      "region": "DE",
+      "date_source": "https://www.cineamo.com/de-DE/filme/psycho-ii"
     },
     "07-16": {
       "year": 2017,
@@ -2920,15 +2935,19 @@
     },
     "08-28": {
       "year": 1895,
-      "category": "release",
+      "category": "trivia",
       "title": "The Execution of Mary, Queen of Scots",
-      "fact": "The Execution of Mary, Queen of Scots first hit screens on this day in 1895.",
+      "fact": "The Edison short The Execution of Mary, Queen of Scots was filmed on August 28, 1895, using an early substitution effect.",
       "wiki": "The Execution of Mary, Queen of Scots (film)",
-      "source": "wikidata",
+      "source": "curated",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/MaryExecution.jpg/500px-MaryExecution.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "orientation": "landscape",
       "aspect": 1.333,
       "has_blurb": false,
+      "date_source": "https://www.loc.gov/item/00694120/",
+      "artwork_kind": "historical film frame (filming event, not release)",
+      "image_source": "https://commons.wikimedia.org/wiki/File:MaryExecution.jpg",
+      "image_license": "Public domain (US; per Commons file record)",
       "lw": 9
     },
     "08-29": {
@@ -3601,13 +3620,15 @@
       "year": 2003,
       "category": "release",
       "title": "Jeepers Creepers 2",
-      "fact": "Jeepers Creepers 2 first hit screens on this day in 2003.",
+      "fact": "Jeepers Creepers 2 opened in German cinemas on October 23, 2003.",
       "wiki": "Jeepers Creepers 2",
-      "source": "wikidata",
+      "source": "curated",
       "image": "https://upload.wikimedia.org/wikipedia/en/f/f6/Jeepers_Creepers_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "orientation": "portrait",
       "aspect": 0.677,
-      "has_blurb": false
+      "has_blurb": false,
+      "region": "DE",
+      "date_source": "https://lumiere.obs.coe.int/movie/20216"
     },
     "10-24": {
       "year": 1973,
@@ -3623,15 +3644,16 @@
     },
     "10-25": {
       "year": 1978,
-      "category": "release",
+      "category": "premiere",
       "title": "Halloween",
-      "fact": "John Carpenter's Halloween premiered in Kansas City in 1978, shot in just twenty days.",
+      "fact": "John Carpenter’s Halloween premiered in Kansas City on October 25, 1978.",
       "wiki": "Halloween (1978 film)",
       "source": "curated",
       "image": "https://upload.wikimedia.org/wikipedia/en/a/af/Halloween_%281978%29_theatrical_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "orientation": "portrait",
       "aspect": 0.674,
-      "has_blurb": true
+      "has_blurb": true,
+      "date_source": "https://trancasfilms.com/film-halloween-1978/"
     },
     "10-26": {
       "year": 2001,
@@ -4211,13 +4233,14 @@
       "year": 1941,
       "category": "release",
       "title": "The Wolf Man",
-      "fact": "The Wolf Man premiered in 1941, giving cinema its definitive werewolf legend — even a man who is pure in heart...",
+      "fact": "Universal’s The Wolf Man was released on December 12, 1941.",
       "wiki": "The Wolf Man (1941 film)",
       "source": "curated",
       "image": "https://upload.wikimedia.org/wikipedia/en/4/4d/The-wolfman.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "orientation": "portrait",
       "aspect": 0.673,
-      "has_blurb": true
+      "has_blurb": true,
+      "date_source": "https://catalog.afi.com/catalog/moviedetails/27080"
     },
     "12-13": {
       "year": 2012,

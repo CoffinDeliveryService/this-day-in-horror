@@ -84,6 +84,15 @@ class CalendarTests(unittest.TestCase):
             self.assertIn('DE RELEASE', preview.render_layout(layout, '02-08', days))
             self.assertIn('PREMIERE', preview.render_layout(layout, '12-03', days))
 
+    def test_regional_releases_and_distinct_films(self):
+        days = self.static['days']
+        for date in ('06-15', '07-15', '10-23'):
+            self.assertEqual(days[date]['region'], 'DE')
+        self.assertEqual(days['05-04']['category'], 'premiere')
+        self.assertEqual(days['08-28']['category'], 'trivia')
+        self.assertNotEqual(self.full['days']['05-04']['wiki'], self.full['days']['12-22']['wiki'])
+        self.assertEqual(days['12-22']['title'], 'The Mummy')
+
     def test_editorial_export(self):
         rows = list(audit.review_rows(self.full['days']))
         self.assertEqual(len(rows), 366)
@@ -91,6 +100,12 @@ class CalendarTests(unittest.TestCase):
         self.assertIn('non-free', monster['image_rights_review'])
         self.assertEqual(monster['artwork_kind'], 'theatrical poster')
         self.assertEqual(monster['date_review'], 'source recorded')
+        self.assertTrue(monster['poster_review'].startswith('poster recorded'))
+        for row in rows:
+            self.assertTrue(row['image_source'].startswith('https://'))
+        source, name = audit.file_page('https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/MaryExecution.jpg/500px-MaryExecution.jpg')
+        self.assertEqual(name, 'MaryExecution.jpg')
+        self.assertEqual(source, 'https://commons.wikimedia.org/wiki/File:MaryExecution.jpg')
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'review.csv'
             audit.export_review(self.full['days'], path)
