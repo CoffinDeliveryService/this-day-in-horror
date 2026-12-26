@@ -64,12 +64,16 @@ To reject a film the generator picked without writing a replacement, add its
 Wikipedia title to `BLOCKLIST` in [`scripts/build.py`](scripts/build.py). The
 next most notable film for that date takes its place.
 
-Then rebuild and paste the new `static_data.json` back into the plugin:
+Then rebuild and review the new `static_data.json` before pasting it into the plugin:
 
 ```bash
 python3 scripts/build.py
-python3 scripts/add_orientation.py
 ```
+
+The default build preserves existing automatic entries and images, fetching only
+when a new selection or image is required. Use `--refresh-candidates` to
+explicitly reconsider automatic selections. Use `--offline` to rebuild without
+network access; it fails if a change needs new external data.
 
 ## How the 366 days are assembled
 
@@ -77,15 +81,15 @@ python3 scripts/add_orientation.py
 
 | Source | Days | How |
 | --- | --- | --- |
-| `data/curated.json` | 70 | Written by hand — the dates worth getting right |
-| Wikidata | 296 | Every remaining date, filled automatically |
+| `data/curated.json` | 71 | Written by hand — the dates worth getting right |
+| Wikidata | 295 | Every remaining date, filled automatically |
 
 Curated entries win when both sources have something for the same date.
 
-For the automatic 296, `build.py` queries Wikidata for horror films with an exact
+For the automatic entries, `build.py` queries Wikidata for horror films with an exact
 release date, ranks the candidates for each date by how many Wikipedia language
 editions they appear in, keeps the most notable one, and pulls its lead image
-from Wikipedia. `add_orientation.py` then tags every entry `portrait`, `landscape` or
+from Wikipedia. The build tags new artwork `portrait`, `landscape` or
 `square` from the real image dimensions (currently 348 / 14 / 4); the templates
 size images differently per tag.
 
@@ -98,7 +102,7 @@ Output:
 | `data/days.full.json` | Unminified, keeps `wiki`/`source`/`fact` for editing |
 
 TRMNL rejects payloads over **100 KB**. `static_data.json` is currently ~67 KB;
-`build.py` warns if a rebuild pushes it over.
+the build rejects payloads above the limit before writing files. Editorial facts stay in the rich dataset, and the production payload preserves long-title flags.
 
 ## Local preview
 
@@ -106,6 +110,7 @@ TRMNL rejects payloads over **100 KB**. `static_data.json` is currently ~67 KB;
 python3 scripts/preview.py                 # today, full view
 python3 scripts/preview.py 10-31 --all     # every view, Halloween
 python3 scripts/preview.py 12-03 --devices # every device and orientation
+python3 scripts/preview.py 10-26 --all --devices --offline # use cached framework
 ```
 
 Open `preview/preview.html` in a browser.
@@ -122,6 +127,24 @@ Two limits: it implements only the Liquid these templates use (`assign`,
 device's `scale_factor` or `ui_scale`. On BYOD hardware it under-predicts
 rendered text size — check the PNG your device downloads from the dashboard
 instead.
+
+## Validation and maintenance
+
+```bash
+python3 scripts/build.py --check
+python3 -m unittest discover -s tests -v
+python3 scripts/audit.py
+python3 scripts/audit.py --check-images --date 10-26
+```
+
+The tests cover all date/layout combinations, midnight rollover, long-title flags,
+missing artwork, reproducibility and payload limits. CI runs them on every push
+and pull request. The optional image audit checks public URLs without altering
+the calendar. A successful availability check does not establish image rights.
+
+The Static strategy needs no OAuth or API credentials. If an older plugin configuration
+retains credentials, confirm the provider and revoke unused credentials at the
+provider; do not put secrets in the repository.
 
 ## Editing the layouts
 

@@ -20,6 +20,7 @@ truncate filters). It is a preview aid, not a general Liquid engine; TRMNL
 itself renders with real Liquid.
 """
 import json
+import html
 import re
 import sys
 import time
@@ -98,11 +99,15 @@ def apply_filter(val, name, arg, ctx):
         fmt = resolve(arg, ctx)
         if val == "now":
             val = int(time.time())
+        if fmt == "%s":
+            return str(int(val))
         return time.strftime(fmt, time.gmtime(int(val)))
     if name == "plus":
         return int(val) + int(resolve(arg, ctx) or 0)
     if name == "minus":
         return int(val) - int(resolve(arg, ctx) or 0)
+    if name == "escape":
+        return html.escape(str(val or ""), quote=True)
     if name == "upcase":
         return str(val).upper()
     if name == "downcase":
@@ -135,8 +140,12 @@ def evaluate_condition(expr, ctx):
     for op in ("==", "!="):
         if op in expr:
             left, right = expr.split(op, 1)
-            lv, rv = evaluate(left.strip(), ctx), evaluate(right.strip(), ctx)
-            return (lv == rv) if op == "==" else (lv != rv)
+            lv = evaluate(left.strip(), ctx)
+            if right.strip() == "blank":
+                equal = lv is None or (isinstance(lv, str) and not lv.strip())
+            else:
+                equal = lv == evaluate(right.strip(), ctx)
+            return equal if op == "==" else not equal
     return evaluate(expr, ctx)
 
 def render(tpl, ctx):
@@ -291,7 +300,8 @@ def main():
     args = [a for a in sys.argv[1:]]
     show_all = "--all" in args
     show_devices = "--devices" in args
-    args = [a for a in args if a not in ("--all", "--devices")]
+    offline = "--offline" in args
+    args = [a for a in args if a not in ("--all", "--devices", "--offline")]
     devices = list(DEVICES) if show_devices else None
     mmdd = args[0] if args else time.strftime("%m-%d")
     layouts = list(SIZES) if show_all else [args[1] if len(args) > 1 else "full"]
@@ -303,8 +313,13 @@ def main():
 
     out_dir = ROOT / "preview"
     out_dir.mkdir(exist_ok=True)
-    css_href = framework_css(out_dir)
-    js_href = framework_js(out_dir)
+    if offline:
+        if not all((out_dir / name).is_file() for name in ("plugins.css", "plugins.js")):
+            sys.exit("Offline preview requires the cached framework CSS and JS")
+        css_href, js_href = "plugins.css", "plugins.js"
+    else:
+        css_href = framework_css(out_dir)
+        js_href = framework_js(out_dir)
 
     blocks = []
     if devices:
