@@ -9,7 +9,7 @@
 <div class="layout layout--center">
   <div class="flex flex--col flex--center gap--small text--center w--[94cqw]">
     <span class="label label--base">{% if entry.region %}{{ entry.region | escape }} {% endif %}{{ entry.category | upcase }} &bull; {{ entry.year }}</span>
-    <span class="value {{ tcls }}">{{ entry.title | escape }}</span>
+    <span class="value {{ tcls }}" style="line-height:1.2; max-width:100%; overflow-wrap:anywhere; flex-shrink:0;">{{ entry.title | escape }}</span>
   </div>
 </div>
 {% else %}
@@ -33,7 +33,7 @@
     {% endif %}
     <div class="flex flex--col flex--center gap--xsmall {% if entry.orientation == "landscape" %}w--[94cqw]{% else %}w--[50cqw] portrait:w--[94cqw]{% endif %}">
       <span class="label label--small lg:label--base">{% if entry.region %}{{ entry.region | escape }} {% endif %}{{ entry.category | upcase }} &bull; {{ entry.year }}</span>
-      <span class="value {{ tcls }}">{{ entry.title | escape }}</span>
+      <span class="value {{ tcls }}" style="line-height:1.2; max-width:100%; overflow-wrap:anywhere; flex-shrink:0;">{{ entry.title | escape }}</span>
       {% if entry.credit %}<span class="label label--small">{{ entry.credit | escape }}</span>{% endif %}
     </div>
   </div>

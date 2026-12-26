@@ -59,7 +59,9 @@ MEASURE = r'''() => Array.from(document.querySelectorAll('figure')).map(figure =
     if (title.scrollWidth > title.clientWidth + tolerance || title.scrollHeight > title.clientHeight + tolerance) problems.push('title overflow');
     if (f.bottom > r.bottom + tolerance || f.top < r.top) problems.push('footer outside screen');
     if (img && (!img.complete || !img.naturalWidth)) problems.push('fixture image not loaded');
-    return {device:figure.dataset.device,layout:figure.dataset.layout,title:title.textContent.trim(),problems};
+    const style = getComputedStyle(title);
+    const metrics = {width:title.clientWidth,height:title.clientHeight,scrollWidth:title.scrollWidth,scrollHeight:title.scrollHeight,fontSize:style.fontSize,lineHeight:style.lineHeight,overflowX:style.overflowX,overflowY:style.overflowY};
+    return {device:figure.dataset.device,layout:figure.dataset.layout,title:title.textContent.trim(),problems,metrics};
 })'''
 
 
@@ -97,6 +99,9 @@ def main():
             for record in page.evaluate(MEASURE):
                 record['case'] = name
                 records.append(record)
+                if record['problems']:
+                    device, layout = record['device'], record['layout']
+                    page.locator(f'figure[data-device="{device}"][data-layout="{layout}"]').screenshot(path=str(report_dir / f'{name}-{device}-{layout}.png'))
             if name in {'10-26', 'missing-art', 'missing-date'}:
                 page.locator('figure[data-device="kindle_md_xl"][data-layout="full"]').screenshot(path=str(report_dir / f'{name}-kindle.png'))
         browser.close()
