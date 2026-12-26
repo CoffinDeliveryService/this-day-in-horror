@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_BYTES = 100_000
-CATEGORIES = {'release', 'birth', 'death', 'publication', 'trivia'}
+CATEGORIES = {'release', 'premiere', 'birth', 'death', 'publication', 'trivia'}
 ORIENTATIONS = {'portrait', 'landscape', 'square'}
 WORD_MIN, LEN_MIN = 11, 30
 
@@ -54,6 +54,8 @@ def validate_days(days):
             raise ValueError(f'{day}: invalid category')
         if entry.get('orientation') not in ORIENTATIONS:
             raise ValueError(f'{day}: invalid orientation')
+        if 'region' in entry and (entry['category'] != 'release' or not re.fullmatch(r'[A-Z]{2}', entry['region'])):
+            raise ValueError(f'{day}: invalid release region')
         image = entry.get('image', '')
         if image:
             url = urlsplit(image)
@@ -71,6 +73,10 @@ def serialize(full):
         lean[key] = {field: entry[field] for field in ('year', 'category', 'title')}
         lean[key]['image'] = entry.get('image', '').split('?')[0]
         lean[key]['orientation'] = entry['orientation']
+        if 'region' in entry:
+            lean[key]['region'] = entry['region']
+        if entry.get('image_credit') and entry.get('image_license'):
+            lean[key]['credit'] = f"{entry['image_credit']} / {entry['image_license']}"
         if 'lw' in entry:
             lean[key]['lw'] = entry['lw']
     compact = lambda data: json.dumps(data, ensure_ascii=False, separators=(',', ':')).encode('utf-8')

@@ -149,7 +149,12 @@ def build_calendar(curated, existing, refresh_candidates=False, offline=False):
         if key in curated:
             entry = dict(curated[key], source='curated')
             if old and old.get('wiki') == entry['wiki']:
-                entry = {**old, **entry}
+                cached = dict(old)
+                if 'image' in entry and entry['image'] != old.get('image'):
+                    for field in ('image', 'orientation', 'aspect', 'image_source', 'image_credit',
+                                  'image_license', 'image_license_url', 'image_caption', 'artwork_kind'):
+                        cached.pop(field, None)
+                entry = {**cached, **entry}
             days[key] = entry
         elif (not refresh_candidates and old and old.get('source') == 'wikidata'
               and old['wiki'] not in BLOCKLIST and old['wiki'] not in curated_wikis
@@ -175,7 +180,7 @@ def build_calendar(curated, existing, refresh_candidates=False, offline=False):
             title = clean_title(top['title'])
             year = int(top['date'][:4])
             entry = dict(year=year, category='release', title=title,
-                         fact=f'{title} first hit screens on this day in {year}.',
+                         fact=f'Wikidata lists a release of {title} on this date in {year}; verify the territory and event type.',
                          wiki=top['title'], source='wikidata')
             old = existing.get(key)
             if old and old.get('wiki') == top['title']:

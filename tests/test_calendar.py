@@ -3,6 +3,7 @@ import html
 import json
 import sys
 import unittest
+import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
@@ -11,6 +12,8 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import build
 import dataset
 import preview
+import audit
+import visual_qa
 
 
 class CalendarTests(unittest.TestCase):
@@ -68,6 +71,54 @@ class CalendarTests(unittest.TestCase):
             rendered = preview.render_layout(layout, '10-26', days)
             self.assertIn('Donnie Darko', rendered)
             self.assertNotIn('src=""', rendered)
+
+    def test_source_backed_editorial_changes(self):
+        days = self.static['days']
+        self.assertEqual(days['05-06']['year'], 2022)
+        self.assertEqual(days['08-14']['title'], 'The Monster Squad')
+        self.assertTrue(days['08-14']['image'].endswith('/Monstersquadposter.jpg'))
+        self.assertEqual(self.full['days']['08-14']['artwork_kind'], 'theatrical poster')
+        self.assertNotIn('date_source', days['08-14'])
+        self.assertEqual(days['12-03']['category'], 'premiere')
+        for layout in preview.SIZES:
+            self.assertIn('DE RELEASE', preview.render_layout(layout, '02-08', days))
+            self.assertIn('PREMIERE', preview.render_layout(layout, '12-03', days))
+
+    def test_editorial_export(self):
+        rows = list(audit.review_rows(self.full['days']))
+        self.assertEqual(len(rows), 366)
+        monster = next(row for row in rows if row['day'] == '08-14')
+        self.assertIn('non-free', monster['image_rights_review'])
+        self.assertEqual(monster['artwork_kind'], 'theatrical poster')
+        self.assertEqual(monster['date_review'], 'source recorded')
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'review.csv'
+            audit.export_review(self.full['days'], path)
+            self.assertTrue(path.read_text().startswith('day,title,year,'))
+
+    def test_preview_local_fonts_and_version(self):
+        with tempfile.TemporaryDirectory() as directory:
+            cache = Path(directory) / 'framework' / '3.2.0'
+            cache.mkdir(parents=True)
+            css = '@font-face{src:url("/fonts/Inter.ttf")}'
+            (cache / 'plugins.css').write_text(css)
+            (cache / 'plugins.js').write_text('')
+            self.assertEqual(preview.font_names(css), ['Inter.ttf'])
+            local, js = preview.prepare_framework(Path(directory), '3.2.0', True)
+            self.assertEqual(local, 'framework/3.2.0/plugins.local.css')
+            self.assertIn('url("fonts/Inter.ttf")', (Path(directory) / local).read_text())
+            self.assertEqual((cache / 'plugins.css').read_text(), css)
+            self.assertEqual(js, 'framework/3.2.0/plugins.js')
+
+    def test_visual_qa_cases(self):
+        cases = list(visual_qa.cases(self.static['days']))
+        names = {name for name, _, _ in cases}
+        self.assertTrue({'02-29', '08-14', '10-26', 'missing-art', 'missing-date'} <= names)
+        for name, date, days in cases:
+            if name not in ('missing-art', 'missing-date'):
+                self.assertTrue(days[date]['image'].startswith('data:image/png;base64,'))
+        markup = preview.gallery_html('10-26', self.static['days'], list(preview.SIZES), list(preview.DEVICES), 'plugins.css', 'plugins.js')
+        self.assertEqual(markup.count('<figure '), 24)
 
     def test_local_date_rollover(self):
         import calendar

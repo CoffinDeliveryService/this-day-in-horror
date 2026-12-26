@@ -2,8 +2,10 @@
 """Report editorial review candidates and optionally test public Wikimedia image URLs."""
 import argparse
 import collections
+import csv
 import json
 import time
+from pathlib import Path
 import urllib.error
 import urllib.request
 from dataset import ROOT, validate_days
@@ -20,10 +22,45 @@ def image_status(url):
         return 'network unavailable or timeout'
 
 
+
+def review_rows(days):
+    counts = collections.Counter(e['wiki'] for e in days.values())
+    for date, e in sorted(days.items()):
+        image = e.get('image', '')
+        if not image:
+            rights = 'missing artwork'
+        elif '/wikipedia/en/' in image or 'non-free' in e.get('image_license', ''):
+            rights = 'English Wikipedia/non-free: reuse review required'
+        elif e.get('image_license') and e.get('image_source'):
+            rights = 'license documented; verify attribution'
+        else:
+            rights = 'Commons file: check individual license'
+        yield {
+            'day': date, 'title': e['title'], 'year': e['year'],
+            'category': e['category'], 'region': e.get('region', ''),
+            'selection': e['source'], 'date_source': e.get('date_source', ''),
+            'date_review': 'source recorded' if e.get('date_source') else 'verify date and context',
+            'repeated_subject': counts[e['wiki']] > 1,
+            'image_url': image.split('?')[0], 'image_rights_review': rights,
+            'artwork_kind': e.get('artwork_kind', 'unreviewed'),
+            'image_source': e.get('image_source', ''), 'image_license': e.get('image_license', ''),
+            'image_credit': e.get('image_credit', ''),
+        }
+
+
+def export_review(days, path):
+    rows = list(review_rows(days))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open('w', newline='', encoding='utf-8') as out:
+        writer = csv.DictWriter(out, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check-images', action='store_true')
     parser.add_argument('--date', action='append', help='Limit image checks to specified MM-DD dates')
+    parser.add_argument('--export', type=Path, help='Write a 366-date editorial and artwork review CSV')
     args = parser.parse_args()
     days = json.loads((ROOT / 'data/days.full.json').read_text())['days']
     validate_days(days)
@@ -36,6 +73,10 @@ def main():
         if len(entries) > 1:
             print(wiki, entries)
     print('Images on English Wikipedia requiring individual rights review:', sum('/wikipedia/en/' in e.get('image', '') for e in days.values()))
+    print('Dates with a recorded independent source:', sum(bool(e.get('date_source')) for e in days.values()))
+    if args.export:
+        export_review(days, args.export)
+        print(f'Wrote editorial review: {args.export}')
     if args.check_images:
         statuses = {}
         for date in args.date or days:

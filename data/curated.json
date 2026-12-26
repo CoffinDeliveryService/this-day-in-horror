@@ -6,6 +6,23 @@
     "fact": "Mary Shelley's Frankenstein was published anonymously in London on New Year's Day 1818 — the book that invented modern horror.",
     "wiki": "Frankenstein"
   },
+  "01-03": {
+    "year": 2002,
+    "category": "release",
+    "title": "Jeepers Creepers",
+    "wiki": "Jeepers Creepers (2001 film)",
+    "fact": "Jeepers Creepers opened theatrically in Germany on January 3, 2002, following its 2001 US release.",
+    "date_source": "https://en.wikipedia.org/wiki/Jeepers_Creepers_(2001_film)#Release",
+    "region": "DE"
+  },
+  "01-13": {
+    "year": 1939,
+    "category": "release",
+    "title": "Son of Frankenstein",
+    "fact": "Son of Frankenstein opened on January 13, 1939, bringing Boris Karloff and Bela Lugosi together in Universal’s third Frankenstein film.",
+    "wiki": "Son of Frankenstein",
+    "date_source": "https://catalog.afi.com/Film/5071-SON-OF-FRANKENSTEIN"
+  },
   "01-19": {
     "year": 1809,
     "category": "birth",
@@ -47,6 +64,15 @@
     "title": "Invasion of the Body Snatchers",
     "fact": "Cold War paranoia classic Invasion of the Body Snatchers first crept into theaters in 1956.",
     "wiki": "Invasion of the Body Snatchers (1956 film)"
+  },
+  "02-08": {
+    "year": 1990,
+    "category": "release",
+    "title": "A Nightmare on Elm Street 5: The Dream Child",
+    "wiki": "A Nightmare on Elm Street 5: The Dream Child",
+    "fact": "A Nightmare on Elm Street 5: The Dream Child opened in West Germany on February 8, 1990, following its 1989 US release.",
+    "date_source": "https://nightmareonelmstreetfilms.com/site/films/a-nightmare-on-elm-street-5-the-dream-child/",
+    "region": "DE"
   },
   "02-14": {
     "year": 1931,
@@ -152,6 +178,14 @@
     "title": "Alfred Hitchcock",
     "fact": "Alfred Hitchcock, the Master of Suspense, died on this day in 1980.",
     "wiki": "Alfred Hitchcock"
+  },
+  "05-06": {
+    "year": 2022,
+    "category": "release",
+    "title": "Doctor Strange in the Multiverse of Madness",
+    "fact": "Sam Raimi’s Doctor Strange in the Multiverse of Madness was released by Disney on May 6, 2022.",
+    "wiki": "Doctor Strange in the Multiverse of Madness",
+    "date_source": "https://movies.disney.com/doctor-strange-in-the-multiverse-of-madness"
   },
   "05-09": {
     "year": 1980,
@@ -272,6 +306,14 @@
     "fact": "George A. Romero, father of the modern zombie film, died on this day in 2017.",
     "wiki": "George A. Romero"
   },
+  "07-18": {
+    "year": 1986,
+    "category": "release",
+    "title": "Aliens",
+    "fact": "James Cameron’s Aliens opened in New York and Los Angeles on July 18, 1986.",
+    "wiki": "Aliens (film)",
+    "date_source": "https://catalog.afi.com/Film/68347-ALIENS"
+  },
   "07-19": {
     "year": 2013,
     "category": "release",
@@ -306,6 +348,28 @@
     "title": "Alfred Hitchcock",
     "fact": "Alfred Hitchcock, the Master of Suspense, was born in London in 1899.",
     "wiki": "Alfred Hitchcock"
+  },
+  "08-14": {
+    "year": 1987,
+    "category": "release",
+    "title": "The Monster Squad",
+    "wiki": "The Monster Squad",
+    "fact": "Fred Dekker’s The Monster Squad opened in New York and Los Angeles on August 14, 1987.",
+    "date_source": "https://catalog.afi.com/Film/57736-THE-MONSTER-SQUAD",
+    "image": "https://upload.wikimedia.org/wikipedia/en/f/f6/Monstersquadposter.jpg",
+    "orientation": "portrait",
+    "aspect": 0.651,
+    "image_source": "https://en.wikipedia.org/wiki/File:Monstersquadposter.jpg",
+    "image_license": "non-free; Wikipedia fair-use rationale only",
+    "artwork_kind": "theatrical poster"
+  },
+  "08-15": {
+    "year": 1986,
+    "category": "release",
+    "title": "The Fly",
+    "fact": "David Cronenberg’s The Fly was released on August 15, 1986.",
+    "wiki": "The Fly (1986 film)",
+    "date_source": "https://www.20thcenturystudios.com/movies/the-fly"
   },
   "08-16": {
     "year": 1956,
@@ -391,6 +455,13 @@
     "fact": "John Carpenter's Halloween premiered in Kansas City in 1978, shot in just twenty days.",
     "wiki": "Halloween (1978 film)"
   },
+  "10-26": {
+    "year": 2001,
+    "category": "release",
+    "title": "Donnie Darko",
+    "fact": "Donnie Darko premiered at Sundance in January 2001 and reached US theaters on this day that October.",
+    "wiki": "Donnie Darko"
+  },
   "10-29": {
     "year": 2004,
     "category": "release",
@@ -461,6 +532,14 @@
     "fact": "Boris Karloff, born William Henry Pratt in London in 1887, became horror's gentlest monster.",
     "wiki": "Boris Karloff"
   },
+  "12-03": {
+    "year": 2007,
+    "category": "premiere",
+    "title": "Sweeney Todd: The Demon Barber of Fleet Street",
+    "fact": "Tim Burton’s Sweeney Todd premiered in New York on December 3, 2007, ahead of its theatrical opening on December 21.",
+    "wiki": "Sweeney Todd: The Demon Barber of Fleet Street (2007 film)",
+    "date_source": "https://www.ajc.com/entertainment/movies/new-york-premiere-sweeney-todd/a0dtCMFplrd3LiCRr5DXUN/"
+  },
   "12-12": {
     "year": 1941,
     "category": "release",
@@ -486,14 +565,8 @@
     "year": 1973,
     "category": "release",
     "title": "The Exorcist",
-    "fact": "The Exorcist opened the day after Christmas 1973 — lines around the block, fainting audiences, and waiting ambulances.",
-    "wiki": "The Exorcist"
-  },
-  "10-26": {
-    "year": 2001,
-    "category": "release",
-    "title": "Donnie Darko",
-    "fact": "Donnie Darko premiered at Sundance in January 2001 and reached US theaters on this day that October.",
-    "wiki": "Donnie Darko"
+    "fact": "William Friedkin’s The Exorcist opened in New York and Los Angeles on December 26, 1973.",
+    "wiki": "The Exorcist",
+    "date_source": "https://catalog.afi.com/Film/54970-THE-EXORCIST"
   }
 }

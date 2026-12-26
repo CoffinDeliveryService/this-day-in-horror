@@ -57,8 +57,8 @@ Add or replace an entry in [`data/curated.json`](data/curated.json), keyed by
 
 `title` and `year` are what appear on screen. `wiki` is the English Wikipedia
 article title the image is pulled from. `category` is the small header label —
-one of `release`, `death`, `birth`, `publication`, `trivia`. `fact` is kept for
-reference and is not currently rendered on any layout.
+one of `release`, `premiere`, `death`, `birth`, `publication`, `trivia`. `fact` is kept for
+reference and is not currently rendered on any layout. Add `date_source` (a primary or reliable source URL) for researched entries; `region` can identify a verified regional release such as `DE`, shown as `DE RELEASE`. Film releases and premieres should show the original movie poster, not a cast/director portrait or still. Use portraits for births/deaths and relevant covers for publications. Record artwork source, kind and reuse status in the rich dataset; non-free images need a separate rights review before publication.
 
 To reject a film the generator picked without writing a replacement, add its
 Wikipedia title to `BLOCKLIST` in [`scripts/build.py`](scripts/build.py). The
@@ -81,8 +81,8 @@ network access; it fails if a change needs new external data.
 
 | Source | Days | How |
 | --- | --- | --- |
-| `data/curated.json` | 71 | Written by hand — the dates worth getting right |
-| Wikidata | 295 | Every remaining date, filled automatically |
+| `data/curated.json` | 79 | Written by hand — the dates worth getting right |
+| Wikidata | 287 | Every remaining date, filled automatically |
 
 Curated entries win when both sources have something for the same date.
 
@@ -111,13 +111,14 @@ python3 scripts/preview.py                 # today, full view
 python3 scripts/preview.py 10-31 --all     # every view, Halloween
 python3 scripts/preview.py 12-03 --devices # every device and orientation
 python3 scripts/preview.py 10-26 --all --devices --offline # use cached framework
+python3 scripts/preview.py 10-26 --all --devices --framework-version 3.2.0 # match live version
 ```
 
 Open `preview/preview.html` in a browser.
 
 It renders the actual `src/*.liquid` files against the actual data, so it can't
 drift from what's deployed. First run caches TRMNL's framework CSS and JS into
-`preview/` (~17 MB, git-ignored) and wraps output in `.trmnl`, which the
+`preview/` (~17 MB, git-ignored) and rewrites the cached font URLs to load locally. It wraps output in `.trmnl`, which the
 framework requires — without that class every rule is unscoped and the page
 renders unstyled.
 
@@ -135,12 +136,41 @@ python3 scripts/build.py --check
 python3 -m unittest discover -s tests -v
 python3 scripts/audit.py
 python3 scripts/audit.py --check-images --date 10-26
+python3 scripts/audit.py --export preview/editorial-review.csv
 ```
 
 The tests cover all date/layout combinations, midnight rollover, long-title flags,
 missing artwork, reproducibility and payload limits. CI runs them on every push
 and pull request. The optional image audit checks public URLs without altering
-the calendar. A successful availability check does not establish image rights.
+the calendar. A successful availability check does not establish image rights. The review CSV
+lists every date, source, date verification status, repeat subjects, artwork
+kind and image-rights review status. For manually added film posters, use the
+original theatrical poster; avoid non-free reuse unless the rights basis is
+confirmed. The August 14 Monster Squad poster is sourced from [Wikipedia](https://en.wikipedia.org/wiki/File:Monstersquadposter.jpg), whose fair-use rationale applies to Wikipedia; it is not a license for this recipe.
+
+Browser layout QA uses the live recipe's pinned framework release 3.2.0 and
+synthetic test images of each orientation (not actual posters). It checks
+representative long titles, all categories, leap day, missing art and missing
+dates across 24 device/layout combinations, with screenshots and a JSON report.
+The initial CI job reports overflow findings for review, rather than blocking on
+an unverified baseline. To run it locally:
+
+```bash
+python3 -m pip install playwright==1.56.0
+python3 -m playwright install chromium
+python3 scripts/visual_qa.py --framework-version 3.2.0
+```
+
+Use `--strict` once the baseline is assessed. Inspect real device previews and
+existing poster rights separately; fixture-based geometry is not hardware QA.
+
+### Deployment checklist
+
+1. Validate the static payload and compare the proposed dates against the current recipe.
+2. Review browser QA reports and all four layout previews on a private test copy. Check Kindle PW7 text scale and midnight rollover.
+3. Review source/rights for changed artwork and save a backup of live markup and static JSON.
+4. With Mike's approval, paste the new JSON and all four templates together, retain Static strategy and OAuth disabled, then save and refresh.
+5. Check the device timeline for successful render and delivery. Restore the backed-up JSON and templates if anything regresses.
 
 The Static strategy needs no OAuth or API credentials. If an older plugin configuration
 retains credentials, confirm the provider and revoke unused credentials at the

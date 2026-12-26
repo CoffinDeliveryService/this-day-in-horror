@@ -9,6 +9,7 @@
 
 ## Design
 
+- For film releases and premieres, always prefer the original theatrical movie poster for that specific film and year, not director portraits, cast photos, stills, or remakes. Use relevant portraits for births/deaths and book covers or illustrations for publications. Record an explicit exception only after review.
 - Artwork is the primary visual. Preserve portrait/landscape/square sizing, container-relative units and full titles without automatic ellipses.
 - Maintain all four layouts, original TRMNL, TRMNL X landscape and portrait, and BYOD larger text-scale support. Use the actual TRMNL framework; preview locally before reviewing on hardware.
 - The local preview is a limited Liquid interpreter, not the production renderer. Compare with TRMNL dashboard/device exports before publication. Check long titles, varied artwork, leap day, midnight rollover and missing artwork.
@@ -20,6 +21,7 @@
 - `python3 scripts/build.py --check` validates the committed dataset and production copies.
 - `python3 -m unittest discover -s tests -v` runs the regression suite.
 - `python3 scripts/preview.py 10-26 --all --devices --offline` builds the local device matrix with cached framework files. Omit `--offline` when initially downloading the framework.
-- `python3 scripts/audit.py` reports editorial and image-source review candidates. Add `--check-images` to check public image URLs over the network.
+- `python3 scripts/visual_qa.py --framework-version 3.2.0` runs the browser geometry test matrix (requires Playwright/Chromium). Match the live framework version, and inspect its JSON report before publishing.
+- `python3 scripts/audit.py` reports editorial and image-source review candidates. Use `--export preview/editorial-review.csv` for the full review queue. Add `--check-images` to check public image URLs over the network.
 
 Work on a development branch, review diffs and keep changes focused. Use the published recipe only after validation and approval.

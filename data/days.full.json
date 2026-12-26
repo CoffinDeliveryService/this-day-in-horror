@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-15",
+  "generated": "2026-12-26",
   "days": {
     "01-01": {
       "year": 1818,
@@ -30,13 +30,15 @@
       "year": 2002,
       "category": "release",
       "title": "Jeepers Creepers",
-      "fact": "Jeepers Creepers first hit screens on this day in 2002.",
+      "fact": "Jeepers Creepers opened theatrically in Germany on January 3, 2002, following its 2001 US release.",
       "wiki": "Jeepers Creepers (2001 film)",
-      "source": "wikidata",
+      "source": "curated",
       "image": "https://upload.wikimedia.org/wikipedia/en/6/60/Jeepers_Creepers_%282001_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "orientation": "portrait",
       "aspect": 0.674,
-      "has_blurb": false
+      "has_blurb": false,
+      "date_source": "https://en.wikipedia.org/wiki/Jeepers_Creepers_(2001_film)#Release",
+      "region": "DE"
     },
     "01-04": {
       "year": 2018,
@@ -150,13 +152,14 @@
       "year": 1939,
       "category": "release",
       "title": "Son of Frankenstein",
-      "fact": "Son of Frankenstein first hit screens on this day in 1939.",
+      "fact": "Son of Frankenstein opened on January 13, 1939, bringing Boris Karloff and Bela Lugosi together in Universal’s third Frankenstein film.",
       "wiki": "Son of Frankenstein",
-      "source": "wikidata",
+      "source": "curated",
       "image": "https://upload.wikimedia.org/wikipedia/en/5/5e/Son_of_Frankenstein_-_theatrical_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "orientation": "portrait",
       "aspect": 0.656,
       "has_blurb": false,
+      "date_source": "https://catalog.afi.com/Film/5071-SON-OF-FRANKENSTEIN",
       "lw": 12
     },
     "01-14": {
@@ -468,13 +471,15 @@
       "year": 1990,
       "category": "release",
       "title": "A Nightmare on Elm Street 5: The Dream Child",
-      "fact": "A Nightmare on Elm Street 5: The Dream Child first hit screens on this day in 1990.",
+      "fact": "A Nightmare on Elm Street 5: The Dream Child opened in West Germany on February 8, 1990, following its 1989 US release.",
       "wiki": "A Nightmare on Elm Street 5: The Dream Child",
-      "source": "wikidata",
+      "source": "curated",
       "image": "https://upload.wikimedia.org/wikipedia/en/e/e8/A_Nightmare_on_Elm_Street_5_-_The_Dream_Child_-US_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "orientation": "portrait",
       "aspect": 0.657,
       "has_blurb": false,
+      "date_source": "https://nightmareonelmstreetfilms.com/site/films/a-nightmare-on-elm-street-5-the-dream-child/",
+      "region": "DE",
       "lw": 9
     },
     "02-09": {
@@ -1533,16 +1538,17 @@
       "has_blurb": false
     },
     "05-06": {
-      "year": 2021,
+      "year": 2022,
       "category": "release",
       "title": "Doctor Strange in the Multiverse of Madness",
-      "fact": "Doctor Strange in the Multiverse of Madness first hit screens on this day in 2021.",
+      "fact": "Sam Raimi’s Doctor Strange in the Multiverse of Madness was released by Disney on May 6, 2022.",
       "wiki": "Doctor Strange in the Multiverse of Madness",
-      "source": "wikidata",
+      "source": "curated",
       "image": "https://upload.wikimedia.org/wikipedia/en/1/17/Doctor_Strange_in_the_Multiverse_of_Madness_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "orientation": "portrait",
       "aspect": 0.674,
       "has_blurb": false,
+      "date_source": "https://movies.disney.com/doctor-strange-in-the-multiverse-of-madness",
       "lw": 10
     },
     "05-07": {
@@ -2417,13 +2423,14 @@
       "year": 1986,
       "category": "release",
       "title": "Aliens",
-      "fact": "Aliens first hit screens on this day in 1986.",
+      "fact": "James Cameron’s Aliens opened in New York and Los Angeles on July 18, 1986.",
       "wiki": "Aliens (film)",
-      "source": "wikidata",
+      "source": "curated",
       "image": "https://upload.wikimedia.org/wikipedia/en/f/fb/Aliens_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "orientation": "portrait",
       "aspect": 0.641,
-      "has_blurb": false
+      "has_blurb": false,
+      "date_source": "https://catalog.afi.com/Film/68347-ALIENS"
     },
     "07-19": {
       "year": 2013,
@@ -2740,28 +2747,32 @@
       "has_blurb": true
     },
     "08-14": {
-      "year": 2020,
+      "year": 1987,
       "category": "release",
-      "title": "Malignant",
-      "fact": "Malignant first hit screens on this day in 2020.",
-      "wiki": "Malignant (2021 film)",
-      "source": "wikidata",
-      "image": "https://upload.wikimedia.org/wikipedia/en/e/ee/Malignant2021poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "title": "The Monster Squad",
+      "wiki": "The Monster Squad",
+      "fact": "Fred Dekker’s The Monster Squad opened in New York and Los Angeles on August 14, 1987.",
+      "date_source": "https://catalog.afi.com/Film/57736-THE-MONSTER-SQUAD",
+      "source": "curated",
+      "image": "https://upload.wikimedia.org/wikipedia/en/f/f6/Monstersquadposter.jpg",
       "orientation": "portrait",
-      "aspect": 0.675,
-      "has_blurb": false
+      "aspect": 0.651,
+      "image_source": "https://en.wikipedia.org/wiki/File:Monstersquadposter.jpg",
+      "image_license": "non-free; Wikipedia fair-use rationale only",
+      "artwork_kind": "theatrical poster"
     },
     "08-15": {
       "year": 1986,
       "category": "release",
       "title": "The Fly",
-      "fact": "The Fly first hit screens on this day in 1986.",
+      "fact": "David Cronenberg’s The Fly was released on August 15, 1986.",
       "wiki": "The Fly (1986 film)",
-      "source": "wikidata",
+      "source": "curated",
       "image": "https://upload.wikimedia.org/wikipedia/en/a/aa/Fly_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "orientation": "portrait",
       "aspect": 0.631,
-      "has_blurb": false
+      "has_blurb": false,
+      "date_source": "https://www.20thcenturystudios.com/movies/the-fly"
     },
     "08-16": {
       "year": 1956,
@@ -4087,15 +4098,16 @@
     },
     "12-03": {
       "year": 2007,
-      "category": "release",
+      "category": "premiere",
       "title": "Sweeney Todd: The Demon Barber of Fleet Street",
-      "fact": "Sweeney Todd: The Demon Barber of Fleet Street first hit screens on this day in 2007.",
+      "fact": "Tim Burton’s Sweeney Todd premiered in New York on December 3, 2007, ahead of its theatrical opening on December 21.",
       "wiki": "Sweeney Todd: The Demon Barber of Fleet Street (2007 film)",
-      "source": "wikidata",
+      "source": "curated",
       "image": "https://upload.wikimedia.org/wikipedia/en/4/4b/Sweeneylarge.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "orientation": "portrait",
       "aspect": 0.66,
       "has_blurb": false,
+      "date_source": "https://www.ajc.com/entertainment/movies/new-york-premiere-sweeney-todd/a0dtCMFplrd3LiCRr5DXUN/",
       "lw": 7
     },
     "12-04": {
@@ -4368,13 +4380,14 @@
       "year": 1973,
       "category": "release",
       "title": "The Exorcist",
-      "fact": "The Exorcist opened the day after Christmas 1973 — lines around the block, fainting audiences, and waiting ambulances.",
+      "fact": "William Friedkin’s The Exorcist opened in New York and Los Angeles on December 26, 1973.",
       "wiki": "The Exorcist",
       "source": "curated",
       "image": "https://upload.wikimedia.org/wikipedia/en/7/7b/Exorcist_ver2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
       "orientation": "portrait",
       "aspect": 0.667,
-      "has_blurb": true
+      "has_blurb": true,
+      "date_source": "https://catalog.afi.com/Film/54970-THE-EXORCIST"
     },
     "12-27": {
       "year": 1991,
